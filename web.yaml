@@ -1,0 +1,14 @@
+---
+- name: web
+  hosts: localhost
+  become: true
+  tasks:
+    - name: install web
+      yum:
+        name: httpd
+        state: latest
+
+    - name: install web
+      service:
+        name: httpd
+        state: started
